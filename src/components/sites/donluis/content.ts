@@ -75,8 +75,8 @@ export const heroMedia = {
 
 export const founderPhoto = photos.reception;
 
-// Background of the "Perfect Match" panel, split into four strips (4:3 works best)
-export const slatsImage = `${IMG}/sunset-conversation.webp`;
+// Background of the "Perfect Match" panel, split into four strips (4:3 or square)
+export const slatsImage = moments.stillLife.src;
 
 export type Experience = {
   no: string;
