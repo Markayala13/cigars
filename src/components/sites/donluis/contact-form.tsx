@@ -1,7 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useState, type FormEvent } from "react";
-import { CONTACT } from "./content";
+import { CONTACT, privacyHref } from "./content";
 
 /**
  * Contact form: name, phone, email.
@@ -80,6 +81,9 @@ export function ContactForm() {
               <button type="submit" className="btn solid">
                 Send
               </button>
+              <p className="form-note">
+                We only use your details to reply to your inquiry. See our <Link href={privacyHref}>Privacy Policy</Link>.
+              </p>
             </form>
           )}
         </div>

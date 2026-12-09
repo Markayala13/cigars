@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CONTACT, emailHref, emailLabel, instagramHref, links } from "./content";
+import { CONTACT, emailHref, emailLabel, instagramHref, links, privacyHref } from "./content";
 import { Logo } from "./site-header";
 
 export function SiteFooter() {
@@ -55,8 +55,11 @@ export function SiteFooter() {
           </div>
         </div>
         <div className="footer-bottom">
-          <span>© 2026 Don Luis Cigars. All rights reserved.</span>
-          <span>Crafted in Phoenix, Arizona</span>
+          <span>© 2026 Don Luis Cigars. All rights reserved. For adults 21 and older.</span>
+          <span className="footer-legal">
+            <Link href={privacyHref}>Privacy Policy</Link>
+            <span>Crafted in Phoenix, Arizona</span>
+          </span>
         </div>
       </div>
     </footer>

@@ -19,14 +19,22 @@ export const emailLabel = CONTACT.email;
 export const emailHref = `mailto:${CONTACT.email}`;
 export const instagramHref = CONTACT.instagram ? `https://www.instagram.com/${CONTACT.instagram}/` : null;
 
-// Single-page site: navigation points to its sections.
+// Navigation points to homepage sections ("/#…" so links also work from /privacy).
 export const links = {
   home: "/",
-  services: "#services",
-  about: "#about",
-  gallery: "#gallery",
-  inquire: "#inquire",
+  services: "/#services",
+  about: "/#about",
+  gallery: "/#gallery",
+  inquire: "/#inquire",
 } as const;
+
+export const privacyHref = "/privacy";
+
+// Age gate: the visitor's confirmation is kept in localStorage under this key.
+// While unconfirmed, <html> carries AGE_GATE_ATTR (set before first paint in app/layout.tsx).
+export const AGE_GATE_KEY = "donluis-age-verified";
+export const AGE_GATE_ATTR = "data-age-gate";
+export const ageGateScript = `(function(){var d=document.documentElement;try{if(localStorage.getItem("${AGE_GATE_KEY}")==="yes")return}catch(e){}d.setAttribute("${AGE_GATE_ATTR}","")})()`;
 
 export const menuLinks = [
   { no: "01", label: "Home", href: links.home },

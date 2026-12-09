@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
+import { ageGateScript } from "@/components/sites/donluis/content";
 import "./globals.css";
 
 const display = Cormorant_Garamond({
@@ -55,6 +56,10 @@ export default function RootLayout({
   return (
     // "no-js" is removed on mount; until then scroll-reveal content stays visible
     <html lang="en" className={`${display.variable} ${body.variable} no-js`} suppressHydrationWarning>
+      <head>
+        {/* Shows the 21+ age gate before first paint unless the visitor already confirmed */}
+        <script dangerouslySetInnerHTML={{ __html: ageGateScript }} />
+      </head>
       <body>{children}</body>
     </html>
   );

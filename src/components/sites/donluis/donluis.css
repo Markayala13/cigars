@@ -438,3 +438,43 @@ html{scrollbar-width:thin;scrollbar-color:var(--char-2) var(--ink)}
   color:var(--copper);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;border-bottom:1px solid rgba(181,130,63,.5);
 }
 .contact-again:hover{color:var(--champagne)}
+
+/* ── Age gate (21+) — shown while <html> has [data-age-gate] ── */
+.age-gate{display:none}
+html[data-age-gate]{overflow:hidden}
+html[data-age-gate] .age-gate{
+  display:flex;position:fixed;inset:0;z-index:300;align-items:center;justify-content:center;
+  padding:1.4rem;background:radial-gradient(ellipse at center,var(--char-2) 0%,var(--ink) 75%);
+  overflow-y:auto;
+}
+.age-gate-card{max-width:34rem;text-align:center;padding:clamp(2.2rem,6vw,3.6rem) clamp(1.4rem,5vw,3.2rem);border:1px solid rgba(181,130,63,.45)}
+.age-gate-logo{font-family:var(--serif);font-size:1.5rem;line-height:1;margin-bottom:2.2rem}
+.age-gate-logo em{color:var(--copper);font-style:italic}
+.age-gate h2{font-size:var(--t-display);margin-bottom:1rem}
+.age-gate h2 em{font-style:italic;color:var(--copper)}
+.age-gate p{color:var(--muted)}
+.age-gate-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;margin-top:2.2rem}
+.age-gate-back{
+  background:none;border:none;padding:0 0 .3rem;color:var(--copper);
+  font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;border-bottom:1px solid rgba(181,130,63,.5);
+}
+.age-gate-back:hover{color:var(--champagne)}
+
+/* ── Legal pages ── */
+.legal{padding:clamp(8rem,14vw,11rem) 0 clamp(4.5rem,9vw,7rem)}
+.legal h1{font-size:var(--t-display)}
+.legal-updated{color:var(--muted);font-size:.9rem;margin-top:1rem}
+.legal-body{max-width:68ch;margin-top:2.6rem;border-top:1px solid var(--line);padding-top:1rem}
+.legal-body h2{font-size:1.65rem;margin:2.4rem 0 .8rem}
+.legal-body p,.legal-body li{color:var(--champagne)}
+.legal-body p+p{margin-top:1rem}
+.legal-body ul{margin:.6rem 0 1rem 1.2rem}
+.legal-body li{margin-bottom:.35rem}
+.legal-body a{color:var(--cream);border-bottom:1px solid rgba(181,130,63,.5)}
+.legal-body a:hover{color:var(--copper)}
+
+/* Footer + form legal notes */
+.footer-legal{display:flex;flex-wrap:wrap;gap:1.6rem}
+.footer-legal a{font-size:inherit}
+.form-note{color:var(--muted);font-size:.85rem}
+.form-note a{color:var(--champagne);border-bottom:1px solid rgba(181,130,63,.5)}

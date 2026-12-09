@@ -1,4 +1,5 @@
 import "./donluis.css";
+import { AgeGate } from "./age-gate";
 import { CollageBand } from "./collage-band";
 import { ContactForm } from "./contact-form";
 import { Experiences } from "./experiences";
@@ -16,6 +17,7 @@ import { FilmBand } from "./film-band";
 export function DonLuisHome() {
   return (
     <>
+      <AgeGate />
       <SiteHeader />
       <Hero />
       <Marquee />
