@@ -20,13 +20,6 @@ function FilmPlayer({ film, paused, onOpen }: { film: Film; paused: boolean; onO
     return () => video.removeEventListener("timeupdate", onTime);
   }, []);
 
-  // Pause the loops while the lightbox plays a film with sound
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (paused) video.pause();
-    else video.play().catch(() => {});
-  }, [paused]);
 
   return (
     <figure className="film-video" data-reveal="">
@@ -37,7 +30,8 @@ function FilmPlayer({ film, paused, onOpen }: { film: Film; paused: boolean; onO
             ref={videoRef}
             src={film.src}
             poster={film.poster}
-            preload="metadata"
+            lazy
+            hold={paused}
             aria-label={film.label}
             style={{ aspectRatio: film.ratio }}
           />

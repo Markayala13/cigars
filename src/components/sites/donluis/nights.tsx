@@ -23,7 +23,7 @@ export function Nights() {
           {nights.map((n) => (
             <figure className="night-card" key={n.caption}>
               {n.kind === "video" ? (
-                <LoopVideo src={n.src} aria-label={n.label} />
+                <LoopVideo src={n.src} poster={n.poster} aria-label={n.label} lazy />
               ) : (
                 <img src={n.src} alt={n.alt} loading="lazy" width={n.width} height={n.height} />
               )}

@@ -123,17 +123,17 @@ const all = [photos.handmade, photos.live, photos.wedding, photos.reception, pho
 const allMoments = [moments.weddingPortrait, moments.share, moments.lighting, moments.stillLife, moments.amber];
 
 // Decorative background behind the statement band (10 tiles)
-export const collageImages = [...all, ...allMoments].map((p) => p.src);
+export const collageImages = [...all, ...allMoments].map((p) => p.src.replace(`${IMG}/`, `${IMG}/collage/`));
 
 // Framed photo that crossfades next to the statement
 export const rotatorImages = allMoments.map((p) => p.src);
 
 export type NightCard =
-  | { kind: "video"; src: string; label: string; caption: string }
+  | { kind: "video"; src: string; poster: string; label: string; caption: string }
   | { kind: "image"; src: string; alt: string; width: number; height: number; caption: string };
 
 export const nights: NightCard[] = [
-  { kind: "video", src: heroMedia.video, label: "A cigar being lit with a torch", caption: "The Torch" },
+  { kind: "video", src: heroMedia.video, poster: heroMedia.poster, label: "A cigar being lit with a torch", caption: "The Torch" },
   { kind: "image", ...moments.weddingPortrait, caption: "The Portraits" },
   { kind: "image", ...moments.share, caption: "Smoke & Conversation" },
   { kind: "image", ...moments.lighting, caption: "The First Light" },
