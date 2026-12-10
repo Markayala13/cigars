@@ -478,3 +478,5 @@ html[data-age-gate] .age-gate{
 .footer-legal a{font-size:inherit}
 .form-note{color:var(--muted);font-size:.85rem}
 .form-note a{color:var(--champagne);border-bottom:1px solid rgba(181,130,63,.5)}
+.form-trap{display:none}
+.contact-form .btn:disabled{opacity:.6;cursor:wait}

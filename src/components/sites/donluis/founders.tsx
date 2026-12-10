@@ -23,7 +23,8 @@ export function Founders() {
             Crafted by <em>Luis Martínez</em>.
           </h2>
           <p data-reveal="">
-            Luis Martínez has been rolling cigars by hand since 1999. From Phoenix, Arizona, he brings that same
+            Originally from Bejucal, Cuba, Luis Martínez has been rolling cigars by hand since 1999. Now based in
+            Phoenix, Arizona, he brings that same
             craftsmanship to every cigar he makes, whether it is a handmade order or a live rolling experience at a
             wedding, a corporate event, or a private celebration.
           </p>

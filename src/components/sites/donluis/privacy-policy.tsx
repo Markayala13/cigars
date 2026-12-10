@@ -29,10 +29,10 @@ export function PrivacyPolicy() {
 
             <h2>Information you give us</h2>
             <p>
-              When you use the contact form, it opens your own email app with a message to us containing your name,
-              phone number, and email address. This website does not store or send that information itself: we only
-              receive it if you choose to send the email. We also receive whatever you share when you email or call us
-              directly.
+              When you send the contact form, your name, phone number, and email address are delivered to our email
+              inbox through Web3Forms, a form delivery service. Web3Forms may keep a copy of each submission for a
+              limited time to deliver it and to block spam. We also receive whatever you share when you email or call
+              us directly.
             </p>
 
             <h2>Information collected automatically</h2>
@@ -42,8 +42,8 @@ export function PrivacyPolicy() {
               We do not use advertising or analytics cookies.
             </p>
             <p>
-              When you confirm that you are 21 or older, that answer is saved in your browser so you are not asked
-              again. It stays on your device and is not sent to us.
+              We ask every visitor to confirm that they are 21 or older each time they open the site. That answer is
+              not saved or sent to us.
             </p>
 
             <h2>How we use your information</h2>
@@ -54,8 +54,8 @@ export function PrivacyPolicy() {
             </ul>
             <p>
               We do not sell or rent your personal information, and we do not share it with others for their marketing.
-              We share it only with the service providers that help us run our business, such as our email and hosting
-              providers, or when the law requires it.
+              We share it only with the service providers that help us run our business, such as our email, form
+              delivery, and hosting providers, or when the law requires it.
             </p>
 
             <h2>How long we keep it</h2>

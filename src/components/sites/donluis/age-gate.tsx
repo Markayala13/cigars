@@ -1,20 +1,16 @@
 "use client";
 
 import { useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
-import { AGE_GATE_ATTR, AGE_GATE_KEY } from "./content";
+import { AGE_GATE_ATTR } from "./content";
 
-function isVerified(): boolean {
-  try {
-    return localStorage.getItem(AGE_GATE_KEY) === "yes";
-  } catch {
-    return false;
-  }
-}
+// Lives only as long as the loaded page: a reload or new visit asks again,
+// while moving between pages with client-side navigation does not.
+let confirmedThisLoad = false;
 
 /**
  * 21+ age confirmation. Visibility is driven by the AGE_GATE_ATTR attribute on <html>,
- * which the inline script in app/layout.tsx sets before first paint, so the page never
- * flashes behind it. Without JavaScript the gate stays hidden.
+ * which the inline script in app/layout.tsx sets before first paint on every load, so the
+ * page never flashes behind it. Without JavaScript the gate stays hidden.
  */
 export function AgeGate() {
   const [declined, setDeclined] = useState(false);
@@ -26,7 +22,7 @@ export function AgeGate() {
   useLayoutEffect(() => {
     const root = document.documentElement;
     const dialog = dialogRef.current;
-    if (isVerified() || !dialog?.parentElement) {
+    if (confirmedThisLoad || !dialog?.parentElement) {
       root.removeAttribute(AGE_GATE_ATTR);
       return;
     }
@@ -45,11 +41,7 @@ export function AgeGate() {
   }, []);
 
   const confirm = () => {
-    try {
-      localStorage.setItem(AGE_GATE_KEY, "yes");
-    } catch {
-      // Storage blocked: let them in for this visit only
-    }
+    confirmedThisLoad = true;
     document.documentElement.removeAttribute(AGE_GATE_ATTR);
     releaseRef.current?.();
   };

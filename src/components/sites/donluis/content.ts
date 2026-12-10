@@ -15,6 +15,10 @@ export const CONTACT = {
   ],
 };
 
+// Web3Forms key for the contact form; submissions go to CONTACT.email.
+// It is public by design (it only allows sending to that inbox).
+export const WEB3FORMS_ACCESS_KEY = "d53ae814-7d8d-474f-801a-0b9adc823b2a";
+
 export const emailLabel = CONTACT.email;
 export const emailHref = `mailto:${CONTACT.email}`;
 export const instagramHref = CONTACT.instagram ? `https://www.instagram.com/${CONTACT.instagram}/` : null;
@@ -30,11 +34,10 @@ export const links = {
 
 export const privacyHref = "/privacy";
 
-// Age gate: the visitor's confirmation is kept in localStorage under this key.
-// While unconfirmed, <html> carries AGE_GATE_ATTR (set before first paint in app/layout.tsx).
-export const AGE_GATE_KEY = "donluis-age-verified";
+// Age gate: shown on every full page load (the answer is not saved). While unconfirmed,
+// <html> carries AGE_GATE_ATTR, set before first paint by this script in app/layout.tsx.
 export const AGE_GATE_ATTR = "data-age-gate";
-export const ageGateScript = `(function(){var d=document.documentElement;try{if(localStorage.getItem("${AGE_GATE_KEY}")==="yes")return}catch(e){}d.setAttribute("${AGE_GATE_ATTR}","")})()`;
+export const ageGateScript = `document.documentElement.setAttribute("${AGE_GATE_ATTR}","")`;
 
 export const menuLinks = [
   { no: "01", label: "Home", href: links.home },
